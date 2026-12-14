@@ -1,0 +1,95 @@
+/* Estilos del juego Snake clásico */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px 14px 32px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f4f0ff;
+  background: radial-gradient(circle at top, #3b2566 0, #171126 55%, #0d0a18 100%);
+}
+
+.juego { width: min(440px, 100%); text-align: center; }
+h1 { margin: 0; font-size: clamp(2rem, 8vw, 3rem); }
+.subtitulo { margin: 8px 0 18px; color: #cfc4ee; }
+
+.marcador {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.marcador div {
+  padding: 10px;
+  border: 1px solid #5b4396;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .07);
+  color: #cfc4ee;
+  font-size: .85rem;
+}
+.marcador strong { color: #fff; font-size: 1.45rem; }
+
+canvas {
+  display: block;
+  width: min(400px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 3px solid #7c5cd6;
+  border-radius: 18px;
+  background: #120d22;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .35);
+  touch-action: none;
+}
+
+.mensaje { min-height: 1.5em; margin: 14px 0 10px; font-weight: 650; }
+.controles { display: flex; justify-content: center; gap: 10px; }
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 750;
+  color: #fff;
+  background: #7c5cd6;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { background: #9274e8; }
+button:active { transform: translateY(1px); }
+#pausa { background: #35265c; }
+
+.cruceta {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.cruceta button { height: 56px; padding: 0; font-size: 1.4rem; border-radius: 16px; }
+.ayuda { color: #b9aadf; font-size: .88rem; line-height: 1.45; }
+
+#sonido { background: #35265c; }
+.opciones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #cfc4ee;
+  font-weight: 650;
+}
+.opciones .color {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+}
+.opciones .color.elegido { border-color: #fff; }
+.opciones .morado { background: #8b5cf6; }
+.opciones .verde { background: #22c55e; }
+.opciones .azul { background: #38bdf8; }
+.opciones .rosa { background: #f472b6; }

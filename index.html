@@ -4,38 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Snake clásico</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <main class="game">
+  <main class="juego">
     <h1>🐍 Snake clásico</h1>
-    <p class="subtitle">Come manzanas, crece y no te muerdas la cola.</p>
+    <p class="subtitulo">Come manzanas, crece y no te muerdas la cola. La dorada vale 30 puntos, pero desaparece pronto.</p>
 
-    <div class="scoreboard">
-      <div>Puntos<br><strong id="score">0</strong></div>
-      <div>Récord<br><strong id="best">0</strong></div>
-      <div>Nivel<br><strong id="level">1</strong></div>
+    <div class="marcador">
+      <div>Puntos<br><strong id="puntos">0</strong></div>
+      <div>Récord<br><strong id="record">0</strong></div>
+      <div>Nivel<br><strong id="nivel">1</strong></div>
     </div>
 
-    <canvas id="board" width="400" height="400" aria-label="Tablero del juego Snake"></canvas>
-    <p id="message" class="message">Pulsa «Jugar» o la tecla Espacio para empezar.</p>
+    <canvas id="tablero" width="400" height="400" aria-label="Tablero del juego Snake"></canvas>
+    <p id="mensaje" class="mensaje">Pulsa «Jugar» o la tecla Espacio para empezar.</p>
 
-    <div class="controls">
-      <button id="start" type="button">▶ Jugar</button>
-      <button id="pause" type="button">⏸ Pausa</button>
+    <div class="controles">
+      <button id="jugar" type="button">▶ Jugar</button>
+      <button id="pausa" type="button">⏸ Pausa</button>
+      <button id="sonido" type="button" aria-pressed="true">🔊 Sonido</button>
     </div>
 
-    <div class="pad" aria-label="Controles táctiles">
+    <div class="opciones" aria-label="Color de la serpiente">
+      <span>Color:</span>
+      <button type="button" class="color morado" data-color="morado" aria-label="Serpiente morada"></button>
+      <button type="button" class="color verde" data-color="verde" aria-label="Serpiente verde"></button>
+      <button type="button" class="color azul" data-color="azul" aria-label="Serpiente azul"></button>
+      <button type="button" class="color rosa" data-color="rosa" aria-label="Serpiente rosa"></button>
+    </div>
+
+    <div class="cruceta" aria-label="Controles táctiles">
       <span></span>
-      <button type="button" data-direction="up" aria-label="Arriba">↑</button>
+      <button type="button" data-direccion="arriba" aria-label="Arriba">↑</button>
       <span></span>
-      <button type="button" data-direction="left" aria-label="Izquierda">←</button>
-      <button type="button" data-direction="down" aria-label="Abajo">↓</button>
-      <button type="button" data-direction="right" aria-label="Derecha">→</button>
+      <button type="button" data-direccion="izquierda" aria-label="Izquierda">←</button>
+      <button type="button" data-direccion="abajo" aria-label="Abajo">↓</button>
+      <button type="button" data-direccion="derecha" aria-label="Derecha">→</button>
     </div>
 
-    <p class="help">Teclado: flechas o WASD · Espacio: pausa · En el móvil: botones o desliza sobre el tablero.</p>
+    <p class="ayuda">Teclado: flechas o WASD · Espacio: pausa · En el móvil: botones o desliza sobre el tablero.</p>
   </main>
-  <script src="script.js"></script>
+  <script src="juego.js"></script>
 </body>
 </html>
