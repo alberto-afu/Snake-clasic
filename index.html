@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake clásico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <h1>🐍 Snake clásico</h1>
+    <p class="subtitle">Come manzanas, crece y no te muerdas la cola.</p>
+
+    <div class="scoreboard">
+      <div>Puntos<br><strong id="score">0</strong></div>
+      <div>Récord<br><strong id="best">0</strong></div>
+      <div>Nivel<br><strong id="level">1</strong></div>
+    </div>
+
+    <canvas id="board" width="400" height="400" aria-label="Tablero del juego Snake"></canvas>
+    <p id="message" class="message">Pulsa «Jugar» o la tecla Espacio para empezar.</p>
+
+    <div class="controls">
+      <button id="start" type="button">▶ Jugar</button>
+      <button id="pause" type="button">⏸ Pausa</button>
+    </div>
+
+    <div class="pad" aria-label="Controles táctiles">
+      <span></span>
+      <button type="button" data-direction="up" aria-label="Arriba">↑</button>
+      <span></span>
+      <button type="button" data-direction="left" aria-label="Izquierda">←</button>
+      <button type="button" data-direction="down" aria-label="Abajo">↓</button>
+      <button type="button" data-direction="right" aria-label="Derecha">→</button>
+    </div>
+
+    <p class="help">Teclado: flechas o WASD · Espacio: pausa · En el móvil: botones o desliza sobre el tablero.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
